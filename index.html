@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1B5E20">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>CitrusGestão — Consultoria Agronômica em Citricultura</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Desktop -->
+    <aside class="sidebar no-print" aria-label="Navegação principal">
+      <div class="sidebar-brand">
+        <div class="brand-icon" aria-hidden="true">🍊</div>
+        <div>
+          <h1 class="brand-title">CitrusGestão</h1>
+          <span class="brand-subtitle">Consultoria em Citros</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <button type="button" class="nav-item active" data-module="recommendations">
+          <span class="nav-icon" aria-hidden="true">🧪</span>
+          <span class="nav-label">Recomendação Rápida</span>
+        </button>
+        <button type="button" class="nav-item" data-module="reports">
+          <span class="nav-icon" aria-hidden="true">📋</span>
+          <span class="nav-label">Relatórios Mensais</span>
+        </button>
+        <button type="button" class="nav-item" data-module="proposals">
+          <span class="nav-icon" aria-hidden="true">📄</span>
+          <span class="nav-label">Propostas Comerciais</span>
+        </button>
+        <button type="button" class="nav-item" data-module="clients">
+          <span class="nav-icon" aria-hidden="true">🚜</span>
+          <span class="nav-label">Clientes & Histórico</span>
+        </button>
+        <button type="button" class="nav-item" data-module="profile">
+          <span class="nav-icon" aria-hidden="true">⚙️</span>
+          <span class="nav-label">Meu Perfil</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="sidebar-consultant-badge" class="consultant-badge">
+          <strong id="sidebar-consultant-name">Consultor</strong>
+          <small id="sidebar-consultant-city">Itápolis/SP</small>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <div id="connection-status-bar" class="connection-bar connection-online no-print" role="status" aria-live="polite">
+        <span class="connection-dot" aria-hidden="true"></span>
+        <span id="connection-status-text">Online</span>
+      </div>
+
+      <header class="mobile-header no-print">
+        <div class="mobile-brand">
+          <span class="brand-icon-sm" aria-hidden="true">🍊</span>
+          <div>
+            <span class="mobile-title">CitrusGestão</span>
+            <span class="mobile-subtitle" id="mobile-module-title">Recomendação Rápida</span>
+          </div>
+        </div>
+        <button type="button" class="btn-icon-header" id="btn-mobile-profile" title="Meu Perfil" aria-label="Abrir Meu Perfil">⚙️</button>
+      </header>
+
+      <main id="app-content" class="app-content no-print" tabindex="-1"></main>
+    </div>
+
+    <!-- Bottom Navigation Mobile -->
+    <nav class="bottom-nav no-print" id="bottom-nav" aria-label="Navegação móvel">
+      <button type="button" class="bottom-nav-item active" data-module="recommendations">
+        <span class="nav-icon" aria-hidden="true">🧪</span>
+        <span class="nav-label">Calda</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-module="reports">
+        <span class="nav-icon" aria-hidden="true">📋</span>
+        <span class="nav-label">Relatório</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-module="proposals">
+        <span class="nav-icon" aria-hidden="true">📄</span>
+        <span class="nav-label">Proposta</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-module="clients">
+        <span class="nav-icon" aria-hidden="true">🚜</span>
+        <span class="nav-label">Clientes</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-module="profile">
+        <span class="nav-icon" aria-hidden="true">⚙️</span>
+        <span class="nav-label">Perfil</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Dedicated A4 Print Container -->
+  <section id="print-area" class="print-only" aria-hidden="true"></section>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container no-print" aria-live="polite"></div>
+
+  <script src="js/utils.js" defer></script>
+  <script src="js/calculators.js" defer></script>
+  <script src="js/mockData.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/modules/profile.js" defer></script>
+  <script src="js/modules/clients.js" defer></script>
+  <script src="js/modules/proposals.js" defer></script>
+  <script src="js/modules/reports.js" defer></script>
+  <script src="js/modules/recommendations.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
