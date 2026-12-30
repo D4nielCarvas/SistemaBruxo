@@ -49,8 +49,12 @@ window.CitrusApp.Modules.Clients = (function () {
                 '<input type="number" step="0.1" min="0" id="farm-area" class="form-control" value="' + Utils.escapeHtml(editingFarm ? editingFarm.areaHa : '') + '">' +
               '</div>' +
               '<div class="form-group">' +
-                '<label for="farm-plants">Nº de plantas</label>' +
-                '<input type="text" id="farm-plants" class="form-control" placeholder="Ex.: 40.000 plantas" value="' + Utils.escapeHtml(editingFarm ? editingFarm.plantCount : '') + '">' +
+                '<label for="farm-crop">Cultura(s) Principal(is)</label>' +
+                '<input type="text" id="farm-crop" class="form-control" placeholder="Ex.: Soja, Milho, Café, Citros, Cana..." value="' + Utils.escapeHtml(editingFarm ? (editingFarm.cropType || '') : '') + '">' +
+              '</div>' +
+              '<div class="form-group">' +
+                '<label for="farm-plants">Estande / Nº de plantas (opcional)</label>' +
+                '<input type="text" id="farm-plants" class="form-control" placeholder="Ex.: 60.000 plantas/ha ou 40.000 pés" value="' + Utils.escapeHtml(editingFarm ? (editingFarm.plantCount || '') : '') + '">' +
               '</div>' +
             '</div>' +
             '<div class="form-group">' +
@@ -59,7 +63,7 @@ window.CitrusApp.Modules.Clients = (function () {
             '</div>' +
             '<div class="form-group">' +
               '<label for="farm-notes">Observações gerais (opcional)</label>' +
-              '<textarea id="farm-notes" class="form-control" placeholder="Variedades, porta-enxertos, bordaduras críticas...">' + Utils.escapeHtml(editingFarm ? editingFarm.notes : '') + '</textarea>' +
+              '<textarea id="farm-notes" class="form-control" placeholder="Cultivares/variedades, talhões críticos, histórico de solo...">' + Utils.escapeHtml(editingFarm ? editingFarm.notes : '') + '</textarea>' +
             '</div>' +
             '<div class="btn-row">' +
               '<button type="submit" class="btn btn-primary">💾 ' + (editingFarm ? 'Atualizar Fazenda' : 'Cadastrar Fazenda') + '</button>' +
@@ -113,6 +117,7 @@ window.CitrusApp.Modules.Clients = (function () {
         cityState: document.getElementById('farm-city').value.trim(),
         roundTripKm: Number(document.getElementById('farm-km').value) || 0,
         areaHa: Number(document.getElementById('farm-area').value) || 0,
+        cropType: document.getElementById('farm-crop').value.trim(),
         plantCount: document.getElementById('farm-plants').value.trim(),
         preferredSchedule: document.getElementById('farm-schedule').value.trim(),
         notes: document.getElementById('farm-notes').value.trim(),
@@ -179,6 +184,7 @@ window.CitrusApp.Modules.Clients = (function () {
                 Utils.escapeHtml(f.producerName) + ' • ' + Utils.escapeHtml(f.cityState) +
               '</div>' +
               '<div class="form-hint">' +
+                (f.cropType ? Utils.escapeHtml(f.cropType) + ' • ' : '') +
                 (f.areaHa ? Utils.escapeHtml(f.areaHa) + ' ha' : '') +
                 (f.plantCount ? ' (' + Utils.escapeHtml(f.plantCount) + ')' : '') +
                 ' • ' + Utils.escapeHtml(f.roundTripKm) + ' km ida/volta' +

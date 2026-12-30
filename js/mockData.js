@@ -6,7 +6,7 @@ window.CitrusApp.MockData = (function () {
   function getDefaultProfile() {
     return {
       fullName: '',
-      profession: 'Engenheiro(a) Agrônomo(a) — Especialista em Citricultura',
+      profession: 'Engenheiro(a) Agrônomo(a) — Consultoria Agronômica',
       registration: '',
       phone: '',
       email: '',

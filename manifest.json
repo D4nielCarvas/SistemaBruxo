@@ -1,7 +1,7 @@
 {
-  "name": "CitrusGestão — Consultoria Agronômica",
-  "short_name": "CitrusGestão",
-  "description": "Consultoria agronômica em citricultura 100% offline-first para campo e escritório.",
+  "name": "AgroGestão — Consultoria Agronômica",
+  "short_name": "AgroGestão",
+  "description": "Consultoria agronômica 100% offline-first para campo e escritório no agronegócio.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

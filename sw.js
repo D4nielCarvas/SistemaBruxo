@@ -1,4 +1,4 @@
-const CACHE_NAME = 'citrusgestao-offline-v4';
+const CACHE_NAME = 'agrogestao-offline-v5';
 
 const STATIC_ASSETS = [
   './',

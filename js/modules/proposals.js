@@ -4,8 +4,9 @@ window.CitrusApp.Modules = window.CitrusApp.Modules || {};
 window.CitrusApp.Modules.Proposals = (function () {
   'use strict';
 
-  function buildAreaText(areaHa, plantCount) {
+  function buildAreaText(areaHa, plantCount, cropType) {
     const parts = [];
+    if (cropType) parts.push(cropType);
     if (areaHa) parts.push(areaHa + ' ha');
     if (plantCount) parts.push(plantCount);
     return parts.join(' / ') || 'A informar';
@@ -57,8 +58,8 @@ window.CitrusApp.Modules.Proposals = (function () {
                 '<input type="text" id="prop-city" class="form-control" required>' +
               '</div>' +
               '<div class="form-group">' +
-                '<label for="prop-area">Área / Nº de Plantas</label>' +
-                '<input type="text" id="prop-area" class="form-control" placeholder="Ex.: 85 ha / 40.000 plantas">' +
+                '<label for="prop-area">Cultura / Área</label>' +
+                '<input type="text" id="prop-area" class="form-control" placeholder="Ex.: Soja e Milho / 250 ha">' +
               '</div>' +
               '<div class="form-group">' +
                 '<label for="prop-date">Data da Proposta</label>' +
@@ -143,7 +144,7 @@ window.CitrusApp.Modules.Proposals = (function () {
       document.getElementById('prop-producer').value = farm.producerName || '';
       document.getElementById('prop-farm-name').value = farm.farmName || '';
       document.getElementById('prop-city').value = farm.cityState || '';
-      document.getElementById('prop-area').value = buildAreaText(farm.areaHa, farm.plantCount);
+      document.getElementById('prop-area').value = buildAreaText(farm.areaHa, farm.plantCount, farm.cropType);
       document.getElementById('prop-km').value = farm.roundTripKm || 0;
       document.getElementById('prop-schedule').value = farm.preferredSchedule || 'Quintas-feiras até as 16h';
       updateSummary();
@@ -163,19 +164,19 @@ window.CitrusApp.Modules.Proposals = (function () {
     function buildWhatsAppText(d) {
       return (
         '*PROPOSTA COMERCIAL E TERMO DE PRESTAÇÃO DE SERVIÇOS*\n' +
-        '*Consultoria Agronômica Especializada em Citricultura*\n\n' +
+        '*Consultoria Agronômica Especializada*\n\n' +
         '*De:* ' + profile.fullName + ' (' + profile.registration + ') | ' + profile.phone + ' | ' + profile.email + '\n' +
         '*Para:* ' + d.producerName + '\n' +
         '*Propriedade:* ' + d.farmName + ' — ' + d.cityState + ' (' + d.areaText + ')\n' +
         '*Data:* ' + Utils.formatDateBR(d.date) + '\n\n' +
         '*1. OBJETIVO DA CONSULTORIA*\n' +
-        'Prestação de serviços técnicos especializados no manejo integrado de citros, com foco no controle estratégico do greening (HLB) e pragas-chave, equilíbrio nutricional do pomar, eficiência operacional das pulverizações e maximização da rentabilidade por hectare.\n\n' +
+        'Prestação de serviços técnicos especializados no manejo integrado das culturas da propriedade, com foco no controle estratégico de pragas, doenças e plantas daninhas, equilíbrio nutricional, eficiência operacional das pulverizações e maximização da rentabilidade por hectare.\n\n' +
         '*2. ESCOPO DOS SERVIÇOS INCLUSOS*\n' +
         '• *Visitas Técnicas Presenciais Mensais:* Inspeção de campo, avaliação fenológica, fitossanitária e regulagem operacional.\n' +
         '• *Relatório Técnico Mensal:* Documento formal com diagnóstico completo, registros fotográficos e plano de ação para os próximos 30 dias.\n' +
         '• *Acompanhamento Remoto Semanal via WhatsApp:* Orientação contínua e recomendações semanais de pulverização.\n\n' +
         '*3. DINÂMICA DE ATENDIMENTO REMOTO*\n' +
-        'Para garantir agilidade nas tomadas de decisão, a propriedade deverá enviar semanalmente fotos das armadilhas adesivas e vídeos das brotações no horário combinado (*' + d.schedule + '*). Todas as recomendações técnicas serão formalizadas por escrito no grupo da fazenda.\n\n' +
+        'Para garantir agilidade nas tomadas de decisão, a propriedade deverá enviar semanalmente fotos de monitoramento de campo/armadilhas e vídeos dos talhões no horário combinado (*' + d.schedule + '*). Todas as recomendações técnicas serão formalizadas por escrito no grupo da fazenda.\n\n' +
         '*4. INVESTIMENTO E CONDIÇÕES DE PAGAMENTO*\n' +
         '• *Honorários Técnicos Mensais:* ' + Utils.formatCurrency(d.visitFee) + '\n' +
         '• *Reembolso de Deslocamento:* Origem em ' + profile.originCity + ' — ' + Utils.formatNumber(d.roundTripKm, 0) + ' km (ida e volta) × ' + Utils.formatCurrency(d.kmRate) + '/km = *' + Utils.formatCurrency(d.travelCost) + '*\n' +
@@ -199,7 +200,7 @@ window.CitrusApp.Modules.Proposals = (function () {
               logoHtml +
               '<div>' +
                 '<h1 class="print-title">Proposta Comercial e Termo de Prestação de Serviços</h1>' +
-                '<p class="print-subtitle">Consultoria Agronômica Especializada em Citricultura</p>' +
+                '<p class="print-subtitle">Consultoria Agronômica Especializada</p>' +
               '</div>' +
             '</div>' +
             '<div style="text-align:right;font-size:9pt;">' +
@@ -218,7 +219,7 @@ window.CitrusApp.Modules.Proposals = (function () {
 
           '<div class="print-section">' +
             '<h3>1. Objetivo da Consultoria</h3>' +
-            '<p>Prestação de serviços técnicos especializados no manejo integrado de citros, com foco no controle estratégico do greening (HLB) e pragas-chave, equilíbrio nutricional do pomar, eficiência operacional das pulverizações e maximização da rentabilidade por hectare.</p>' +
+            '<p>Prestação de serviços técnicos especializados no manejo integrado das culturas da propriedade, com foco no controle estratégico de pragas, doenças e plantas daninhas, equilíbrio nutricional, eficiência operacional das pulverizações e maximização da rentabilidade por hectare.</p>' +
           '</div>' +
 
           '<div class="print-section">' +
@@ -232,7 +233,7 @@ window.CitrusApp.Modules.Proposals = (function () {
 
           '<div class="print-section">' +
             '<h3>3. Dinâmica de Atendimento Remoto</h3>' +
-            '<p>Para agilidade no controle fitossanitário, a propriedade compromete-se a enviar semanalmente fotos das armadilhas adesivas e vídeos das brotações no dia e horário acordados (<strong>' + Utils.escapeHtml(d.schedule) + '</strong>). Todas as recomendações técnicas serão formalizadas por escrito no grupo de WhatsApp da fazenda.</p>' +
+            '<p>Para agilidade no controle fitossanitário, a propriedade compromete-se a enviar semanalmente fotos de monitoramento de campo/armadilhas e vídeos dos talhões no dia e horário acordados (<strong>' + Utils.escapeHtml(d.schedule) + '</strong>). Todas as recomendações técnicas serão formalizadas por escrito no grupo de WhatsApp da fazenda.</p>' +
           '</div>' +
 
           '<div class="print-section">' +

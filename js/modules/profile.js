@@ -211,7 +211,7 @@ window.CitrusApp.Modules.Profile = (function () {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'citrusgestao_backup_' + Utils.todayISO() + '.json';
+      a.download = 'agrogestao_backup_' + Utils.todayISO() + '.json';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

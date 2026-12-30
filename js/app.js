@@ -24,11 +24,15 @@ window.CitrusApp = window.CitrusApp || {};
 
     const desktopBtn = document.getElementById('btn-theme-desktop');
     const mobileBtn = document.getElementById('btn-theme-mobile');
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (desktopBtn) {
       desktopBtn.textContent = currentTheme === 'dark' ? '☀️ Modo Claro' : '🌙 Modo Escuro';
     }
     if (mobileBtn) {
       mobileBtn.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+    }
+    if (themeMeta) {
+      themeMeta.setAttribute('content', currentTheme === 'dark' ? '#143D19' : '#1B5E20');
     }
   }
 

@@ -8,9 +8,11 @@ window.CitrusApp.Modules.Recommendations = (function () {
 
   const CATEGORIES = [
     'Redutor de pH / Condicionador',
+    'Herbicida',
     'Inseticida',
     'Acaricida',
     'Fungicida',
+    'Biológico / Inoculante',
     'Foliar / Nutrição',
     'Espalhante / Adjuvante'
   ];
@@ -96,24 +98,24 @@ window.CitrusApp.Modules.Recommendations = (function () {
                 '<input type="date" id="rec-date" class="form-control" value="' + Utils.todayISO() + '">' +
               '</div>' +
               '<div class="form-group">' +
-                '<label for="rec-reading-date">Data Leitura Armadilhas/Vídeos</label>' +
+                '<label for="rec-reading-date">Data Monitoramento / Avaliação</label>' +
                 '<input type="date" id="rec-reading-date" class="form-control" value="' + Utils.todayISO() + '">' +
               '</div>' +
               '<div class="form-group">' +
                 '<label for="rec-plots">Talhões *</label>' +
-                '<input type="text" id="rec-plots" class="form-control" placeholder="Ex.: Talhões 1, 2 e Bordadura Norte">' +
+                '<input type="text" id="rec-plots" class="form-control" placeholder="Ex.: Talhões 1, 2 e Área Norte">' +
               '</div>' +
             '</div>' +
 
             '<div class="form-group">' +
               '<label for="rec-target">Alvo Principal *</label>' +
-              '<input type="text" id="rec-target" class="form-control" placeholder="Ex.: Psilídeo (Diaphorina citri) + Nutrição Foliar">' +
+              '<input type="text" id="rec-target" class="form-control" placeholder="Ex.: Percevejo + Ferrugem / Lagartas / Buva / Nutrição Foliar">' +
             '</div>' +
 
             '<div class="grid-3">' +
               '<div class="form-group">' +
                 '<label for="rec-volume">Volume de Calda</label>' +
-                '<input type="number" step="1" min="0" id="rec-volume" class="form-control" value="1000">' +
+                '<input type="number" step="1" min="0" id="rec-volume" class="form-control" value="150">' +
               '</div>' +
               '<div class="form-group">' +
                 '<label for="rec-volume-unit">Unidade do Volume</label>' +
@@ -155,7 +157,7 @@ window.CitrusApp.Modules.Recommendations = (function () {
             '</div>' +
             '<div class="form-group">' +
               '<label for="rec-next-eval">Próxima Avaliação</label>' +
-              '<input type="text" id="rec-next-eval" class="form-control" placeholder="Ex.: Quinta-feira até as 16h (fotos armadilhas + vídeos brotação)">' +
+              '<input type="text" id="rec-next-eval" class="form-control" placeholder="Ex.: Quinta-feira até as 16h (fotos e vídeos dos talhões)">' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -262,7 +264,7 @@ window.CitrusApp.Modules.Recommendations = (function () {
       return (
         '*📋 RECOMENDAÇÃO DE PULVERIZAÇÃO – SEMANA ' + week + '*\n' +
         '*Fazenda:* ' + farmName + ' | *Data:* ' + recDate + '\n' +
-        '*Leitura armadilhas/vídeos:* ' + readDate + '\n' +
+        '*Leitura / Monitoramento:* ' + readDate + '\n' +
         '*Talhões:* ' + plots + '\n' +
         '*Alvo Principal:* ' + target + '\n' +
         '*Volume de Calda:* ' + sprayVol + ' ' + sprayUnit + ' | *Tanque:* ' + tankCap + ' L\n\n' +
@@ -306,11 +308,11 @@ window.CitrusApp.Modules.Recommendations = (function () {
               '</div>' +
               '<div class="form-group">' +
                 '<label>Nome Comercial *</label>' +
-                '<input type="text" class="form-control" data-mix-field="product" data-idx="' + idx + '" placeholder="Ex.: Imidacloprido 200 SC" value="' + Utils.escapeHtml(item.product) + '">' +
+                '<input type="text" class="form-control" data-mix-field="product" data-idx="' + idx + '" placeholder="Ex.: Produto comercial" value="' + Utils.escapeHtml(item.product) + '">' +
               '</div>' +
               '<div class="form-group">' +
-                '<label>Grupo Químico (para rotação)</label>' +
-                '<input type="text" class="form-control" data-mix-field="chemicalGroup" data-idx="' + idx + '" placeholder="Ex.: Neonicotinoide (4A)" value="' + Utils.escapeHtml(item.chemicalGroup) + '">' +
+                '<label>Grupo Químico / Mecanismo (rotação)</label>' +
+                '<input type="text" class="form-control" data-mix-field="chemicalGroup" data-idx="' + idx + '" placeholder="Ex.: Estrobilurina (11) / Neonicotinoide (4A)" value="' + Utils.escapeHtml(item.chemicalGroup) + '">' +
               '</div>' +
               '<div class="grid-2" style="gap:8px;">' +
                 '<div class="form-group">' +
@@ -445,7 +447,7 @@ window.CitrusApp.Modules.Recommendations = (function () {
       if (farm) {
         document.getElementById('rec-farm-name').value = farm.farmName || '';
         if (farm.preferredSchedule) {
-          document.getElementById('rec-next-eval').value = farm.preferredSchedule + ' (fotos armadilhas + vídeos brotação)';
+          document.getElementById('rec-next-eval').value = farm.preferredSchedule + ' (fotos e vídeos dos talhões)';
         }
       }
       updatePreview();
@@ -460,7 +462,7 @@ window.CitrusApp.Modules.Recommendations = (function () {
       document.getElementById('rec-reading-date').value = draft.readingDate || Utils.todayISO();
       document.getElementById('rec-plots').value = draft.plots || '';
       document.getElementById('rec-target').value = draft.target || '';
-      document.getElementById('rec-volume').value = draft.volume || '1000';
+      document.getElementById('rec-volume').value = draft.volume || '150';
       document.getElementById('rec-volume-unit').value = draft.volumeUnit || 'L/ha';
       document.getElementById('rec-tank').value = draft.tank || '2000';
       document.getElementById('rec-speed').value = draft.speed || '5,5 km/h';

@@ -17,9 +17,10 @@ window.CitrusApp.Modules.Reports = (function () {
   function buildAreaText(farm) {
     if (!farm) return '';
     const parts = [];
+    if (farm.cropType) parts.push(farm.cropType);
     if (farm.areaHa) parts.push(farm.areaHa + ' ha');
     if (farm.plantCount) parts.push(farm.plantCount);
-    return parts.join(' (') + (farm.areaHa && farm.plantCount ? ')' : '');
+    return parts.join(' • ');
   }
 
   async function render(container) {
@@ -67,8 +68,8 @@ window.CitrusApp.Modules.Reports = (function () {
                 '<input type="text" id="rep-farm-name" class="form-control" placeholder="Ou digite o nome">' +
               '</div>' +
               '<div class="form-group">' +
-                '<label for="rep-area">Área / Plantas</label>' +
-                '<input type="text" id="rep-area" class="form-control" placeholder="Ex.: 85 ha (40.000 plantas)">' +
+                '<label for="rep-area">Cultura / Área</label>' +
+                '<input type="text" id="rep-area" class="form-control" placeholder="Ex.: Soja • 250 ha">' +
               '</div>' +
             '</div>' +
             '<input type="hidden" id="rep-producer">' +
@@ -79,43 +80,43 @@ window.CitrusApp.Modules.Reports = (function () {
             '<h3 class="card-title">1. Panorama Geral e Fenologia</h3>' +
             '<div class="form-group">' +
               '<label for="rep-phenology">Estágio Fenológico</label>' +
-              '<textarea id="rep-phenology" class="form-control" placeholder="Brotação, florada, pegamento, chumbinho, maturação..."></textarea>' +
+              '<textarea id="rep-phenology" class="form-control" placeholder="Vegetativo, florescimento, enchimento de grãos, brotação, maturação..."></textarea>' +
             '</div>' +
             '<div class="form-group">' +
               '<label for="rep-climate">Condições Climáticas / Umidade</label>' +
               '<textarea id="rep-climate" class="form-control" placeholder="Chuvas acumuladas, déficit hídrico, umidade..."></textarea>' +
             '</div>' +
             '<div class="form-group">' +
-              '<label for="rep-vigor">Vigor e Nutrição</label>' +
-              '<textarea id="rep-vigor" class="form-control" placeholder="Enfolhamento, sintomas visuais de deficiência..."></textarea>' +
+              '<label for="rep-vigor">Vigor, Estande e Nutrição</label>' +
+              '<textarea id="rep-vigor" class="form-control" placeholder="Desenvolvimento vegetativo, estande, sintomas visuais de deficiência..."></textarea>' +
             '</div>' +
           '</div>' +
 
           '<div class="card">' +
             '<h3 class="card-title">2. Diagnóstico Fitossanitário</h3>' +
             '<div class="form-group">' +
-              '<label for="rep-psyllid">Psilídeo (Diaphorina citri) / HLB (Greening)</label>' +
-              '<textarea id="rep-psyllid" class="form-control" placeholder="Leitura de armadilhas, bordaduras, plantas sintomáticas..."></textarea>' +
+              '<label for="rep-psyllid">Pragas-Chave / Insetos</label>' +
+              '<textarea id="rep-psyllid" class="form-control" placeholder="Percevejos, lagartas, cigarrinha, psilídeo, broca, bicho-mineiro, ácaros..."></textarea>' +
             '</div>' +
             '<div class="form-group">' +
-              '<label for="rep-mites">Ácaro-da-leprose / Ácaro-da-ferrugem</label>' +
-              '<textarea id="rep-mites" class="form-control" placeholder="Nível de infestação em ramos e frutos..."></textarea>' +
+              '<label for="rep-mites">Doenças / Fitopatologia</label>' +
+              '<textarea id="rep-mites" class="form-control" placeholder="Ferrugem, mancha-alvo, cercosporiose, antracnose, HLB, podridões..."></textarea>' +
             '</div>' +
             '<div class="form-group">' +
-              '<label for="rep-other-pests">Outras Pragas / Doenças</label>' +
-              '<textarea id="rep-other-pests" class="form-control" placeholder="Minador, cochonilha, pinta-preta, cancro, podridão floral..."></textarea>' +
+              '<label for="rep-other-pests">Plantas Daninhas / Outras Ocorrências</label>' +
+              '<textarea id="rep-other-pests" class="form-control" placeholder="Buva, capim-amargoso, nematóides, fitotoxicidade..."></textarea>' +
             '</div>' +
           '</div>' +
 
           '<div class="card">' +
             '<h3 class="card-title">3. Avaliação Operacional</h3>' +
             '<div class="form-group">' +
-              '<label for="rep-app-tech">Tecnologia de Aplicação (bicos, pressão, calibragem)</label>' +
+              '<label for="rep-app-tech">Tecnologia de Aplicação (bicos, pressão, vazão, calibragem)</label>' +
               '<textarea id="rep-app-tech" class="form-control" placeholder="Velocidade, pressão, estado dos bicos, cobertura..."></textarea>' +
             '</div>' +
             '<div class="form-group">' +
-              '<label for="rep-weed-fert">Manejo de Mato e Adubação</label>' +
-              '<textarea id="rep-weed-fert" class="form-control" placeholder="Roçada, herbicida na linha, parcelamento de adubos..."></textarea>' +
+              '<label for="rep-weed-fert">Manejo de Solo, Plantas Daninhas e Adubação</label>' +
+              '<textarea id="rep-weed-fert" class="form-control" placeholder="Dessecação, roçada, cobertura, parcelamento de adubos..."></textarea>' +
             '</div>' +
           '</div>' +
 
@@ -123,15 +124,15 @@ window.CitrusApp.Modules.Reports = (function () {
             '<h3 class="card-title">4. Plano de Ação (Próximos 30 Dias)</h3>' +
             '<div class="form-group">' +
               '<label for="rep-prio1">Prioridade 1 (Fitossanidade)</label>' +
-              '<textarea id="rep-prio1" class="form-control" placeholder="Ações urgentes de controle de pragas/doenças..."></textarea>' +
+              '<textarea id="rep-prio1" class="form-control" placeholder="Ações urgentes de controle de pragas, doenças ou daninhas..."></textarea>' +
             '</div>' +
             '<div class="form-group">' +
-              '<label for="rep-prio2">Prioridade 2 (Nutrição)</label>' +
-              '<textarea id="rep-prio2" class="form-control" placeholder="Adubação de solo ou foliar programada..."></textarea>' +
+              '<label for="rep-prio2">Prioridade 2 (Nutrição e Manejo)</label>' +
+              '<textarea id="rep-prio2" class="form-control" placeholder="Adubação de solo, foliar ou tratos culturais programados..."></textarea>' +
             '</div>' +
             '<div class="form-group">' +
               '<label for="rep-remote">Monitoramento Remoto (WhatsApp)</label>' +
-              '<textarea id="rep-remote" class="form-control" placeholder="Envio de fotos das armadilhas e vídeos das brotações..."></textarea>' +
+              '<textarea id="rep-remote" class="form-control" placeholder="Envio de fotos e vídeos dos talhões ou armadilhas..."></textarea>' +
             '</div>' +
           '</div>' +
 
@@ -209,7 +210,7 @@ window.CitrusApp.Modules.Reports = (function () {
       document.getElementById('rep-city').value = farm.cityState || '';
       if (!document.getElementById('rep-remote').value.trim()) {
         document.getElementById('rep-remote').value =
-          'Envio semanal de fotos das armadilhas adesivas e vídeos das brotações (' + (farm.preferredSchedule || 'conforme combinado') + ').';
+          'Envio semanal de fotos e vídeos de monitoramento dos talhões (' + (farm.preferredSchedule || 'conforme combinado') + ').';
       }
     }
 
@@ -359,7 +360,7 @@ window.CitrusApp.Modules.Reports = (function () {
           '<div class="print-meta-box">' +
             '<div class="print-meta-grid">' +
               '<div><strong>Fazenda:</strong> ' + Utils.escapeHtml(r.farmName) + '</div>' +
-              '<div><strong>Área / Plantas:</strong> ' + Utils.escapeHtml(r.areaText || '—') + '</div>' +
+              '<div><strong>Cultura / Área:</strong> ' + Utils.escapeHtml(r.areaText || '—') + '</div>' +
               (r.producerName ? '<div><strong>Produtor:</strong> ' + Utils.escapeHtml(r.producerName) + '</div>' : '') +
               (r.cityState ? '<div><strong>Município/UF:</strong> ' + Utils.escapeHtml(r.cityState) + '</div>' : '') +
               '<div><strong>Consultor:</strong> ' + Utils.escapeHtml(profile.fullName) + '</div>' +
@@ -371,26 +372,26 @@ window.CitrusApp.Modules.Reports = (function () {
             '<h3>1. Panorama Geral e Fenologia</h3>' +
             '<p><strong>Estágio Fenológico:</strong> ' + (Utils.nl2brSafe(r.phenology) || '—') + '</p>' +
             '<p><strong>Condições Climáticas / Umidade:</strong> ' + (Utils.nl2brSafe(r.climate) || '—') + '</p>' +
-            '<p><strong>Vigor e Nutrição:</strong> ' + (Utils.nl2brSafe(r.vigor) || '—') + '</p>' +
+            '<p><strong>Vigor, Estande e Nutrição:</strong> ' + (Utils.nl2brSafe(r.vigor) || '—') + '</p>' +
           '</div>' +
 
           '<div class="print-section">' +
             '<h3>2. Diagnóstico Fitossanitário</h3>' +
-            '<p><strong>Psilídeo (Diaphorina citri) / HLB:</strong> ' + (Utils.nl2brSafe(r.psyllidHlb) || '—') + '</p>' +
-            '<p><strong>Ácaro-da-leprose / Ácaro-da-ferrugem:</strong> ' + (Utils.nl2brSafe(r.mites) || '—') + '</p>' +
-            '<p><strong>Outras Pragas / Doenças:</strong> ' + (Utils.nl2brSafe(r.otherPests) || '—') + '</p>' +
+            '<p><strong>Pragas-Chave / Insetos:</strong> ' + (Utils.nl2brSafe(r.psyllidHlb) || '—') + '</p>' +
+            '<p><strong>Doenças / Fitopatologia:</strong> ' + (Utils.nl2brSafe(r.mites) || '—') + '</p>' +
+            '<p><strong>Plantas Daninhas / Outras Ocorrências:</strong> ' + (Utils.nl2brSafe(r.otherPests) || '—') + '</p>' +
           '</div>' +
 
           '<div class="print-section">' +
             '<h3>3. Avaliação Operacional</h3>' +
             '<p><strong>Tecnologia de Aplicação:</strong> ' + (Utils.nl2brSafe(r.applicationTech) || '—') + '</p>' +
-            '<p><strong>Manejo de Mato e Adubação:</strong> ' + (Utils.nl2brSafe(r.weedAndFert) || '—') + '</p>' +
+            '<p><strong>Manejo de Solo, Plantas Daninhas e Adubação:</strong> ' + (Utils.nl2brSafe(r.weedAndFert) || '—') + '</p>' +
           '</div>' +
 
           '<div class="print-section">' +
             '<h3>4. Plano de Ação (Próximos 30 Dias)</h3>' +
             '<p><strong>Prioridade 1 (Fitossanidade):</strong> ' + (Utils.nl2brSafe(r.priority1) || '—') + '</p>' +
-            '<p><strong>Prioridade 2 (Nutrição):</strong> ' + (Utils.nl2brSafe(r.priority2) || '—') + '</p>' +
+            '<p><strong>Prioridade 2 (Nutrição e Manejo):</strong> ' + (Utils.nl2brSafe(r.priority2) || '—') + '</p>' +
             '<p><strong>Monitoramento Remoto (WhatsApp):</strong> ' + (Utils.nl2brSafe(r.remoteMonitoring) || '—') + '</p>' +
           '</div>' +
 
