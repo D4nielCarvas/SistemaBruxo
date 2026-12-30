@@ -22,6 +22,74 @@
   --bottom-nav-height: 64px;
 }
 
+html[data-theme="dark"] {
+  --bg-app: #0F1712;
+  --bg-card: #16211A;
+  --bg-subtle: #1D2C23;
+  --primary: #34A853;
+  --primary-hover: #2C8E46;
+  --primary-light: #163020;
+  --primary-border: #285438;
+  --accent: #F59E0B;
+  --accent-bg: #2D220B;
+  --accent-border: #785012;
+  --danger: #F87171;
+  --danger-bg: #3B1618;
+  --text-main: #E6EFE9;
+  --text-muted: #9CB0A3;
+  --border: #27382D;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .form-control {
+  background: #101914;
+  color: var(--text-main);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .btn-outline {
+  background: #16211A;
+  color: var(--text-main);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .btn-outline:hover {
+  background: var(--bg-subtle);
+}
+
+html[data-theme="dark"] .mix-item,
+html[data-theme="dark"] .list-item,
+html[data-theme="dark"] .photo-card {
+  background: #121C16;
+}
+
+html[data-theme="dark"] .alert-banner {
+  color: #FCD34D;
+}
+
+html[data-theme="dark"] .badge-amber {
+  color: #FCD34D;
+}
+
+html[data-theme="dark"] .whatsapp-preview {
+  background: #111B16;
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .whatsapp-bubble {
+  background: #163826;
+  color: #E6EFE9;
+}
+
+html[data-theme="dark"] .mobile-header {
+  background: #143D19;
+}
+
+html[data-theme="dark"] .connection-offline {
+  color: #FCD34D;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -143,6 +211,18 @@ html, body {
   height: 38px;
   font-size: 1.1rem;
   cursor: pointer;
+}
+
+.mobile-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle-sidebar {
+  width: 100%;
+  margin-top: 10px;
+  justify-content: flex-start;
 }
 
 /* Main Content */

@@ -199,6 +199,17 @@ window.CitrusApp.Storage = (function () {
     });
   }
 
+  async function getTheme() {
+    const rec = await getOne(STORES.META, 'theme');
+    return rec ? rec.value : null;
+  }
+
+  function saveTheme(theme) {
+    return txRequest(STORES.META, 'readwrite', function (store) {
+      return store.put({ key: 'theme', value: theme });
+    });
+  }
+
   async function hasMockData() {
     const [farms, reports, history] = await Promise.all([
       getFarms(),
@@ -396,6 +407,8 @@ window.CitrusApp.Storage = (function () {
     saveDraft: saveDraft,
     clearDraft: clearDraft,
     getLastBackupAt: getLastBackupAt,
+    getTheme: getTheme,
+    saveTheme: saveTheme,
     hasMockData: hasMockData,
     clearMockData: clearMockData,
     exportAllBackup: exportAllBackup,

@@ -12,6 +12,31 @@ window.CitrusApp = window.CitrusApp || {};
   };
 
   let currentModule = 'recommendations';
+  let currentTheme = 'light';
+
+  function applyTheme(theme) {
+    currentTheme = theme === 'dark' ? 'dark' : 'light';
+    if (currentTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+
+    const desktopBtn = document.getElementById('btn-theme-desktop');
+    const mobileBtn = document.getElementById('btn-theme-mobile');
+    if (desktopBtn) {
+      desktopBtn.textContent = currentTheme === 'dark' ? '☀️ Modo Claro' : '🌙 Modo Escuro';
+    }
+    if (mobileBtn) {
+      mobileBtn.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+    }
+  }
+
+  async function toggleTheme() {
+    const next = currentTheme === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    await window.CitrusApp.Storage.saveTheme(next);
+  }
 
   async function updateConsultantBadge() {
     const profile = await window.CitrusApp.Storage.getProfile();
@@ -74,6 +99,15 @@ window.CitrusApp = window.CitrusApp || {};
     registerServiceWorker();
 
     await window.CitrusApp.Storage.initIfNeeded();
+    const savedTheme = await window.CitrusApp.Storage.getTheme();
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+    const desktopThemeBtn = document.getElementById('btn-theme-desktop');
+    const mobileThemeBtn = document.getElementById('btn-theme-mobile');
+    if (desktopThemeBtn) desktopThemeBtn.addEventListener('click', toggleTheme);
+    if (mobileThemeBtn) mobileThemeBtn.addEventListener('click', toggleTheme);
+
     await updateConsultantBadge();
 
     document.querySelectorAll('[data-module]').forEach(function (btn) {
